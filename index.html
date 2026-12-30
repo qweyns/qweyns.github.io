@@ -32,8 +32,6 @@
 <meta name="apple-mobile-web-app-title" content="qweyns">
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-
   @font-face{
     font-family:'MinecraftFive';
     src:url('assets/fonts/MinecraftFiveBold.otf') format('opentype');
@@ -658,9 +656,9 @@
     --ok:#86efac;
   }
   body{
-    font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
-    -webkit-font-smoothing:antialiased;
-    letter-spacing:0;
+    font-family:'MinecraftFive',ui-monospace,monospace;
+    -webkit-font-smoothing:none;
+    letter-spacing:.02em;
     background:
       radial-gradient(ellipse at 16% 12%,rgba(56,189,248,.10),transparent 34rem),
       radial-gradient(ellipse at 86% 78%,rgba(163,230,53,.08),transparent 32rem),
@@ -678,15 +676,15 @@
   }
   .term-bar{padding:13px 18px;background:rgba(255,255,255,.025);border-color:var(--border-soft)}
   .dot{border-radius:50%;width:8px;height:8px}
-  .term-path{font-family:'DM Mono',ui-monospace,monospace;font-size:10px}
-  .term-meta{font-family:'DM Mono',ui-monospace,monospace}
+  .term-path{font-family:inherit;font-size:10px}
+  .term-meta{font-family:inherit}
   .term-body{padding:28px 30px 24px}
   .head{align-items:center;gap:18px;margin-bottom:22px}
   .avatar-ring{inset:-5px;border-radius:17px;border-color:rgba(163,230,53,.65)}
   .avatar{width:72px;height:72px;border-radius:14px;border-color:rgba(255,255,255,.1);image-rendering:auto}
   .name{font-size:clamp(24px,4vw,30px);font-weight:800;letter-spacing:-.055em}
   .badge{border-radius:999px;padding:5px 10px;font-size:9px;letter-spacing:.04em}
-  .role{font-family:'DM Mono',ui-monospace,monospace;font-size:11px;color:#c4f27a}
+  .role{font-family:inherit;font-size:12px;color:#c4f27a}
   .about{font-size:13px;line-height:1.85;margin:18px 0 20px;padding:2px 0 2px 14px;border-color:var(--accent)}
   .player,.prompt-line{border-radius:12px}
   .player{padding:13px 14px;background:rgba(255,255,255,.035)}
@@ -694,11 +692,11 @@
   .pbtn#pPlay{background:var(--accent);border-color:var(--accent);color:#10150b}
   .pbtn#pPlay:hover{background:#c3f66b;color:#10150b}
   .prompt-line{padding:11px 13px;background:rgba(4,7,13,.38)}
-  .prompt-tag,.prompt-line input,#console-out{font-family:'DM Mono',ui-monospace,monospace}
+  .prompt-tag,.prompt-line input,#console-out{font-family:inherit}
   .socials{gap:9px}
   .social-btn{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.035)}
   .social-btn:hover,.social-btn:focus-visible{box-shadow:0 0 0 3px rgba(163,230,53,.12),0 12px 28px -12px rgba(163,230,53,.45)}
-  .foot{font-family:'DM Mono',ui-monospace,monospace;font-size:9px}
+  .foot{font-family:inherit;font-size:9px}
   .views-badge,.ad-panel,.gh-widget{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
   .views-badge{border-radius:999px;padding:7px 13px;background:rgba(17,22,33,.75)}
   .ad-col{display:flex;flex-direction:column;gap:14px;width:230px;flex-shrink:0}
@@ -922,6 +920,51 @@
   @media (prefers-reduced-transparency:reduce){
     .gate-inner,.game-box,.shortcuts-box,.toast{background:#141b28;backdrop-filter:none;-webkit-backdrop-filter:none}
     .glass-light{display:none}
+  }
+  /* Refractive glass: bright curved caustics sit inside a chromatic rim.
+     Keep the content above the optical layers, and never block input. */
+  .term,.ad-panel,.gh-widget,.game-box,.shortcuts-box,.gate-inner{
+    border:1px solid transparent;
+    background:
+      radial-gradient(ellipse at 8% 0%,rgba(157,213,255,.19),transparent 34%),
+      radial-gradient(ellipse at 100% 100%,rgba(181,255,115,.12),transparent 38%),
+      linear-gradient(150deg,rgba(27,42,61,.78),rgba(9,17,29,.72)) padding-box,
+      linear-gradient(145deg,rgba(233,250,255,.85),rgba(112,188,255,.25) 22%,
+        rgba(183,202,255,.08) 48%,rgba(195,255,146,.54) 82%,rgba(236,255,222,.7)) border-box;
+    -webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
+    box-shadow:inset 0 2px 2px rgba(230,248,255,.19),inset 0 -2px 3px rgba(123,191,255,.12),
+      0 24px 60px -26px rgba(0,0,0,.85),0 0 24px -15px rgba(126,211,255,.45);
+  }
+  .term::after{
+    background:
+      radial-gradient(ellipse 75% 26% at 5% 0%,rgba(219,246,255,.23),transparent 75%),
+      radial-gradient(ellipse 65% 22% at 96% 100%,rgba(179,255,124,.16),transparent 75%),
+      linear-gradient(112deg,transparent 30%,rgba(151,218,255,.04) 39%,rgba(240,252,255,.20) 46%,
+        rgba(155,211,255,.06) 50%,transparent 59%);
+    background-size:100% 100%,100% 100%,260% 100%;
+    animation:refract-light 7s ease-in-out infinite alternate;
+  }
+  @keyframes refract-light{
+    from{background-position:0 0,0 0,100% 0;opacity:.72}
+    to{background-position:0 0,0 0,0% 0;opacity:1}
+  }
+  .ad-panel,.gh-widget{animation:rise-in .6s var(--ease) both,glass-edge 8s ease-in-out infinite alternate}
+  .glass-light{mix-blend-mode:screen;
+    background:radial-gradient(180px 95px at var(--gx,50%) var(--gy,50%),rgba(187,227,255,.26),
+      rgba(117,194,255,.08) 42%,transparent 76%)}
+  .player,.prompt-line,.social-btn,.ctrl-btn,.pbtn,.badge,.views-badge{
+    border-color:rgba(194,226,255,.30);
+    background-image:linear-gradient(150deg,rgba(218,241,255,.16),transparent 38%,rgba(167,223,255,.04) 70%,rgba(190,242,100,.09));
+    box-shadow:inset 0 1px 0 rgba(240,250,255,.19),inset 0 -1px 0 rgba(155,211,255,.08),0 6px 16px -12px #000;
+  }
+  .pbtn#pPlay,.ad-cta,.game-start{background-image:linear-gradient(145deg,rgba(255,255,255,.42),transparent 55%,rgba(85,138,20,.16))}
+  @media (prefers-reduced-motion:reduce){.term::after,.ad-panel,.gh-widget{animation:none !important}}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .term,.ad-panel,.gh-widget,.game-box,.shortcuts-box,.gate-inner{background:#182334}
+  }
+  @media (prefers-reduced-transparency:reduce){
+    .term,.ad-panel,.gh-widget,.game-box,.shortcuts-box,.gate-inner{background:#182334;backdrop-filter:none;-webkit-backdrop-filter:none}
+    .term::after,.glass-light{display:none}
   }
 </style>
 </head>

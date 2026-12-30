@@ -116,8 +116,8 @@
   /* Match the bio's liquid-glass surfaces and moving reflections. */
   :root{--bg:#080b12;--text:#f1f5f9;--text-dim:#a2afc0;--accent:#a3e635}
   body{
-    font-family:system-ui,-apple-system,'Segoe UI',sans-serif;
-    -webkit-font-smoothing:antialiased;letter-spacing:0;
+    font-family:'MinecraftFive',ui-monospace,monospace;
+    -webkit-font-smoothing:none;letter-spacing:.02em;
     background:radial-gradient(ellipse at 18% 18%,rgba(56,189,248,.14),transparent 38rem),
       radial-gradient(ellipse at 82% 78%,rgba(163,230,53,.11),transparent 32rem),var(--bg);
   }
@@ -140,7 +140,7 @@
     85%,100%{background-position:0% 0;opacity:.35}
   }
   .dots,.cmd-line,.code404,.msg,.home-cta{position:relative}
-  .cmd-line{font-family:ui-monospace,Consolas,monospace;color:var(--text-dim)}
+  .cmd-line{font-family:inherit;color:var(--text-dim)}
   .dot{border-radius:50%;background:rgba(207,226,255,.24)}
   .code404{font-size:clamp(42px,10vw,64px);letter-spacing:-.045em;text-shadow:0 0 28px rgba(163,230,53,.22)}
   .home-cta{
@@ -163,6 +163,26 @@
     .term::before,.bg-grid,.code404 .cursor{animation:none !important}
     .home-cta{transition:none}
   }
+  .term{
+    border:1px solid transparent;
+    background:radial-gradient(ellipse at 8% 0%,rgba(157,213,255,.19),transparent 34%),
+      radial-gradient(ellipse at 100% 100%,rgba(181,255,115,.12),transparent 38%),
+      linear-gradient(150deg,rgba(27,42,61,.78),rgba(9,17,29,.72)) padding-box,
+      linear-gradient(145deg,rgba(233,250,255,.85),rgba(112,188,255,.25) 22%,
+        rgba(183,202,255,.08) 48%,rgba(195,255,146,.54) 82%,rgba(236,255,222,.7)) border-box;
+    -webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
+    box-shadow:inset 0 2px 2px rgba(230,248,255,.19),inset 0 -2px 3px rgba(123,191,255,.12),0 24px 60px -26px rgba(0,0,0,.85);
+  }
+  .term::before{
+    background:radial-gradient(ellipse 75% 26% at 5% 0%,rgba(219,246,255,.23),transparent 75%),
+      radial-gradient(ellipse 65% 22% at 96% 100%,rgba(179,255,124,.16),transparent 75%),
+      linear-gradient(112deg,transparent 30%,rgba(151,218,255,.04) 39%,rgba(240,252,255,.20) 46%,transparent 59%);
+    background-size:100% 100%,100% 100%,260% 100%;animation:refract-light 7s ease-in-out infinite alternate;
+  }
+  @keyframes refract-light{from{background-position:0 0,0 0,100% 0;opacity:.72}to{background-position:0 0,0 0,0% 0;opacity:1}}
+  @media (prefers-reduced-motion:reduce){.term::before{animation:none !important}}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.term{background:#182334}}
+  @media (prefers-reduced-transparency:reduce){.term{background:#182334;backdrop-filter:none;-webkit-backdrop-filter:none}.term::before{display:none}}
 </style>
 </head>
 <body>
