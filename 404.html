@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>
+  try{ if(localStorage.getItem('qweyns_theme') === 'light') document.documentElement.dataset.theme = 'light'; }catch(e){}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>404 — qweyns</title>
 <meta name="robots" content="noindex">
@@ -183,6 +186,19 @@
   @media (prefers-reduced-motion:reduce){.term::before{animation:none !important}}
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.term{background:#182334}}
   @media (prefers-reduced-transparency:reduce){.term{background:#182334;backdrop-filter:none;-webkit-backdrop-filter:none}.term::before{display:none}}
+  .term,.home-cta{border-radius:0;clip-path:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,
+    calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,
+    100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),
+    4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
+  body{height:auto;min-height:100vh;background-attachment:fixed}
+  :root[data-theme='light']{color-scheme:light;--bg:#e6edf4;--text:#172536;--text-dim:#41566b;
+    --text-faint:#50667a;--accent:#426900;--border:#a5b8c9;--border-soft:#c3d1dd}
+  :root[data-theme='light'] body{background:radial-gradient(ellipse at 12% 10%,#c2e4ff,transparent 38rem),
+    radial-gradient(ellipse at 88% 80%,#d8edb5,transparent 36rem),var(--bg);background-attachment:fixed}
+  :root[data-theme='light'] .term{background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(207,225,239,.8)) padding-box,
+    linear-gradient(145deg,#fff,#78a8cf 45%,#a5c675) border-box}
+  :root[data-theme='light'] .home-cta{background-color:#a3e635;color:#172536}
 </style>
 </head>
 <body>

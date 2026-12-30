@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>
+  try{ if(localStorage.getItem('qweyns_theme') === 'light') document.documentElement.dataset.theme = 'light'; }catch(e){}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>qweyns — Java developer / Minecraft plugins</title>
 <meta name="description" content="qweyns — Java developer building Minecraft plugins (SmashEgg, QweMascots, QweMine). Terminal-styled bio-link: links, music, and a couple of secrets.">
@@ -966,12 +969,71 @@
     .term,.ad-panel,.gh-widget,.game-box,.shortcuts-box,.gate-inner{background:#182334;backdrop-filter:none;-webkit-backdrop-filter:none}
     .term::after,.glass-light{display:none}
   }
+  /* Three balanced columns; the profile stays centered independently of side content. */
+  html{min-height:100%;background:var(--bg)}
+  body{height:auto;min-height:100vh;min-height:100dvh;background-attachment:fixed}
+  .stage{position:relative;width:100%;max-width:1060px;display:grid;
+    grid-template-columns:minmax(0,210px) minmax(0,1fr) minmax(0,210px);
+    align-items:start;gap:20px}
+  .main-col{width:100%;max-width:none;align-items:center;min-width:0}
+  .gh-widget{width:100%;margin:0;grid-column:1;grid-row:1}
+  .main-col{grid-column:2;grid-row:1}
+  .ad-col{position:static;display:block;width:100%;margin:0;grid-column:3;grid-row:1}
+  .ad-col .views-badge.ghost{display:none}
+  .ad-panel{width:100%;max-width:none}
+  .socials{width:100%;justify-content:center;align-self:center}
+  .views-badge:not(.ghost){display:inline-flex;width:max-content;max-width:100%;align-self:center}
+  .foot-utils{flex-wrap:wrap}
+  /* Stepped corners give the glass a terminal/pixel silhouette. */
+  .term,.ad-panel,.gh-widget,.game-box,.shortcuts-box,.gate-inner{
+    border-radius:0;
+    clip-path:polygon(0 10px,4px 10px,4px 4px,10px 4px,10px 0,
+      calc(100% - 10px) 0,calc(100% - 10px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 10px,100% 10px,
+      100% calc(100% - 10px),calc(100% - 4px) calc(100% - 10px),calc(100% - 4px) calc(100% - 4px),
+      calc(100% - 10px) calc(100% - 4px),calc(100% - 10px) 100%,10px 100%,10px calc(100% - 4px),
+      4px calc(100% - 4px),4px calc(100% - 10px),0 calc(100% - 10px));
+    image-rendering:auto;
+  }
+  .player,.prompt-line,.social-btn,.ctrl-btn,.pbtn,.badge,.views-badge,.restore-ad-btn,.ad-cta{
+    border-radius:0;
+    clip-path:polygon(0 3px,3px 3px,3px 0,calc(100% - 3px) 0,calc(100% - 3px) 3px,100% 3px,
+      100% calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) 100%,3px 100%,3px calc(100% - 3px),0 calc(100% - 3px));
+  }
+  .term::after{background-size:100% 100%,100% 100%,260% 100%}
+  .term-bar,.term-body{min-width:0}
+  :root[data-theme='light']{
+    color-scheme:light;--bg:#e6edf4;--panel:#f5f8fc;--panel-2:#e0e9f2;
+    --border:#a5b8c9;--border-soft:#c3d1dd;--text:#172536;--text-dim:#41566b;
+    --text-faint:#50667a;--accent:#426900;--accent-soft:rgba(89,133,20,.12);--ok:#247348;
+    --glass-rim:rgba(64,107,145,.4);--glass-face:#e0eaf4;
+  }
+  :root[data-theme='light'] body{
+    background:radial-gradient(ellipse at 12% 10%,#c2e4ff,transparent 38rem),
+      radial-gradient(ellipse at 88% 80%,#d8edb5,transparent 36rem),var(--bg);background-attachment:fixed;
+  }
+  :root[data-theme='light'] .term,:root[data-theme='light'] .ad-panel,:root[data-theme='light'] .gh-widget,
+  :root[data-theme='light'] .game-box,:root[data-theme='light'] .shortcuts-box,:root[data-theme='light'] .gate-inner{
+    background:linear-gradient(145deg,rgba(255,255,255,.8),rgba(207,225,239,.76)) padding-box,
+      linear-gradient(145deg,#fff,#78a8cf 45%,#a5c675) border-box;
+    box-shadow:inset 0 2px 2px rgba(255,255,255,.85),0 18px 45px -25px rgba(40,70,100,.5);
+  }
+  :root[data-theme='light'] .player,:root[data-theme='light'] .prompt-line,:root[data-theme='light'] .social-btn,
+  :root[data-theme='light'] .ctrl-btn,:root[data-theme='light'] .pbtn,:root[data-theme='light'] .badge,
+  :root[data-theme='light'] .views-badge{background-color:rgba(235,244,252,.86);border-color:var(--glass-rim);color:var(--text)}
+  :root[data-theme='light'] .role,:root[data-theme='light'] .badge.b-java,:root[data-theme='light'] .badge.b-mc{color:var(--accent)}
+  :root[data-theme='light'] .pbtn#pPlay,:root[data-theme='light'] .ad-cta,:root[data-theme='light'] .game-start{background-color:#a3e635;color:#172536}
+  :root[data-theme='light'] #gate{background:radial-gradient(ellipse at 25% 25%,#c2e4ff,transparent 48%),#e6edf4}
+  @media (max-width:899px){
+    .stage{max-width:620px;display:flex;flex-direction:column;align-items:stretch;gap:14px}
+    .main-col{order:0}.gh-widget{order:1;max-width:none}.ad-col{order:2}
+  }
 </style>
 </head>
 
 <body>
 
 <div class="ctrl-corner">
+  <button class="ctrl-btn" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme" aria-pressed="false">☼</button>
   <button class="ctrl-btn" id="langToggle" type="button" title="Language / Язык">RU</button>
   <button class="ctrl-btn" id="soundToggle" type="button" title="Sound / Звук">🔊</button>
 </div>
@@ -991,6 +1053,10 @@
 <div id="toast-wrap" role="status" aria-live="polite" aria-atomic="false"></div>
 
 <div class="stage" id="stage">
+  <div class="gh-widget" id="ghWidget">
+    <div class="ad-tag"><span class="blink-dot"></span><span id="ghLabelText">GITHUB ACTIVITY</span></div>
+    <div id="ghBody"><div class="gh-skel" style="width:88%"></div><div class="gh-skel" style="width:62%"></div></div>
+  </div>
   <div class="main-col">
     <div class="views-badge" id="viewsBadge">
       <span class="vb-dot"></span><span id="viewsText">–</span>
@@ -1113,13 +1179,6 @@
       <div class="ad-slot" id="adSlot"></div>
     </div>
 
-    <div class="gh-widget" id="ghWidget">
-      <div class="ad-tag"><span class="blink-dot"></span><span id="ghLabelText">GITHUB ACTIVITY</span></div>
-      <div id="ghBody">
-        <div class="gh-skel" style="width:88%"></div>
-        <div class="gh-skel" style="width:62%"></div>
-      </div>
-    </div>
   </div>
 </div>
 
@@ -2463,6 +2522,22 @@ function runMatrixRain(){
 }
 
 applyLang(currentLang);
+
+const themeToggle = $('#themeToggle');
+function syncThemeButton(){
+  const light = document.documentElement.dataset.theme === 'light';
+  themeToggle.textContent = light ? '☾' : '☼';
+  themeToggle.setAttribute('aria-pressed', String(light));
+  themeToggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+}
+themeToggle.addEventListener('click', () => {
+  const light = document.documentElement.dataset.theme !== 'light';
+  if(light) document.documentElement.dataset.theme = 'light';
+  else delete document.documentElement.dataset.theme;
+  try{ localStorage.setItem('qweyns_theme', light ? 'light' : 'dark'); }catch(e){}
+  syncThemeButton();
+});
+syncThemeButton();
 
 /* entry gate — click, tap, or Enter/Space anywhere on it reveals the
    site and starts the music in the same gesture, which is also what
