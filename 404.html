@@ -199,6 +199,14 @@
   :root[data-theme='light'] .term{background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(207,225,239,.8)) padding-box,
     linear-gradient(145deg,#fff,#78a8cf 45%,#a5c675) border-box}
   :root[data-theme='light'] .home-cta{background-color:#a3e635;color:#172536}
+  /* Match the matte, softly rounded bio panels. */
+  .term,.home-cta{clip-path:none;border-radius:12px}
+  .term{background:#171d27;border:1px solid #303947;backdrop-filter:none;-webkit-backdrop-filter:none;
+    box-shadow:0 10px 28px rgba(0,0,0,.18)}
+  .term::before{display:none}
+  .home-cta{background:var(--accent);box-shadow:none;border:1px solid transparent}
+  :root[data-theme='light'] .term{background:#f3f6fa;border-color:#c5d0dc;box-shadow:0 10px 28px rgba(36,57,78,.10)}
+  :root[data-theme='light'] .home-cta{background:#a3e635}
 </style>
 </head>
 <body>
