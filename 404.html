@@ -11,19 +11,6 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/favicon-180.png">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/favicon-512.png">
 
-<script>
-  /* mirrors the same saved-theme choice from the main site so landing here
-     from a dead link doesn't jump to a different palette — no switcher UI
-     here on purpose, this page stays deliberately minimal */
-  (function(){
-    try{
-      var t = localStorage.getItem('qweyns_theme');
-      var valid = ['amber','pink','cyan','black'];
-      if (t && valid.indexOf(t) !== -1) document.documentElement.setAttribute('data-theme', t);
-    }catch(e){}
-  })();
-</script>
-
 <style>
   @font-face{
     font-family:'MinecraftFive';
@@ -40,16 +27,7 @@
     --text-dim:      #93a8b5;
     --text-faint:    #5b6d78;
     --accent:        #bef264;
-    --shadow-rgb:    0,0,0;
     --ease: cubic-bezier(.22,.85,.32,1);
-    color-scheme: dark;
-  }
-  [data-theme="amber"]{ --accent:#e3a857; }
-  [data-theme="pink"]{ --accent:#f9a8d4; }
-  [data-theme="cyan"]{ --accent:#38bdf8; }
-  [data-theme="black"]{
-    --bg:#000000; --panel:#0a0a0a; --border:#242424; --border-soft:#1b1b1b;
-    --text:#f4f4f5; --text-dim:#9a9a9f; --text-faint:#5c5c61; --accent:#f4f4f5;
   }
 
   *{box-sizing:border-box;}
@@ -60,7 +38,6 @@
     -webkit-font-smoothing:none; font-smooth:never; letter-spacing:.02em;
     display:flex; align-items:center; justify-content:center;
     min-height:100vh; padding:24px; position:relative; overflow-x:hidden;
-    transition:background-color .3s var(--ease), color .3s var(--ease);
   }
   html{ scrollbar-width:thin; scrollbar-color:var(--border) var(--bg); }
   ::-webkit-scrollbar{ width:10px; height:10px; }
@@ -81,7 +58,7 @@
   }
   .bg-vignette{
     position:fixed; inset:0;
-    background:radial-gradient(ellipse 90% 80% at 50% 40%, transparent 55%, rgba(var(--shadow-rgb),.45) 100%);
+    background:radial-gradient(ellipse 90% 80% at 50% 40%, transparent 55%, rgba(0,0,0,.55) 100%);
     pointer-events:none;
   }
 
@@ -91,7 +68,7 @@
   .term{
     position:relative; width:100%; max-width:420px;
     background:var(--panel); border:1px solid var(--border); border-radius:10px;
-    box-shadow:0 30px 80px -20px rgba(var(--shadow-rgb),.6), 0 0 0 1px rgba(255,255,255,.02) inset;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.02) inset;
     padding:30px 26px 26px; text-align:center;
     animation:settle .35s var(--ease) both;
   }
@@ -135,6 +112,56 @@
   @media (max-width:480px){
     .term{ padding:24px 20px 22px; }
     .code404{ font-size:42px; }
+  }
+  /* Match the bio's liquid-glass surfaces and moving reflections. */
+  :root{--bg:#080b12;--text:#f1f5f9;--text-dim:#a2afc0;--accent:#a3e635}
+  body{
+    font-family:system-ui,-apple-system,'Segoe UI',sans-serif;
+    -webkit-font-smoothing:antialiased;letter-spacing:0;
+    background:radial-gradient(ellipse at 18% 18%,rgba(56,189,248,.14),transparent 38rem),
+      radial-gradient(ellipse at 82% 78%,rgba(163,230,53,.11),transparent 32rem),var(--bg);
+  }
+  .term{
+    overflow:hidden;isolation:isolate;border-radius:20px;padding:30px 26px 26px;
+    background:linear-gradient(145deg,rgba(28,37,54,.78),rgba(12,18,29,.72));
+    border:1px solid rgba(207,226,255,.22);
+    -webkit-backdrop-filter:blur(22px) saturate(155%);backdrop-filter:blur(22px) saturate(155%);
+    box-shadow:0 36px 100px -42px rgba(0,0,0,.92),inset 0 1px 0 rgba(255,255,255,.15);
+  }
+  .term::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+    background:linear-gradient(115deg,transparent 25%,rgba(174,218,255,.035) 39%,
+      rgba(255,255,255,.15) 48%,rgba(190,242,100,.05) 55%,transparent 70%);
+    background-size:260% 100%;animation:glass-reflection 9s ease-in-out infinite;
+  }
+  @keyframes glass-reflection{
+    0%,15%{background-position:100% 0;opacity:.35}
+    50%{opacity:1}
+    85%,100%{background-position:0% 0;opacity:.35}
+  }
+  .dots,.cmd-line,.code404,.msg,.home-cta{position:relative}
+  .cmd-line{font-family:ui-monospace,Consolas,monospace;color:var(--text-dim)}
+  .dot{border-radius:50%;background:rgba(207,226,255,.24)}
+  .code404{font-size:clamp(42px,10vw,64px);letter-spacing:-.045em;text-shadow:0 0 28px rgba(163,230,53,.22)}
+  .home-cta{
+    border-radius:11px;border:1px solid rgba(220,255,170,.4);
+    background:linear-gradient(145deg,rgba(255,255,255,.35),transparent 60%),var(--accent);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 24px -14px rgba(163,230,53,.7);
+    transition:transform .24s var(--ease),box-shadow .25s ease,opacity .2s ease;
+  }
+  .home-cta:hover{opacity:1;transform:translateY(-3px);box-shadow:0 12px 28px -12px rgba(163,230,53,.55)}
+  .home-cta:active{transform:scale(.96)}
+  .home-cta:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .term{background:#141b28}
+  }
+  @media (prefers-reduced-transparency:reduce){
+    .term{background:#141b28;backdrop-filter:none;-webkit-backdrop-filter:none}
+    .term::before{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .term::before,.bg-grid,.code404 .cursor{animation:none !important}
+    .home-cta{transition:none}
   }
 </style>
 </head>

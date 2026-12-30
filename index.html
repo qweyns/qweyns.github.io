@@ -31,41 +31,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="qweyns">
 
-<link rel="preload" href="assets/fonts/MinecraftFiveBold.otf" as="font" type="font/otf" crossorigin>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "mainEntity": {
-    "@type": "Person",
-    "name": "qweyns",
-    "url": "https://qweyns.github.io/",
-    "image": "https://avatars.githubusercontent.com/u/180417247?v=4",
-    "jobTitle": "Java developer",
-    "description": "Java developer building Minecraft plugins (SmashEgg, QweMascots, QweMine).",
-    "sameAs": [
-      "https://github.com/qweyns",
-      "https://t.me/iswexi"
-    ]
-  }
-}
-</script>
-
-<script>
-  /* applied before first paint so a saved theme choice doesn't flash the
-     default theme for a frame before switching — this has to run
-     synchronously in <head>, not in the main script at the end of body */
-  (function(){
-    try{
-      var t = localStorage.getItem('qweyns_theme');
-      var valid = ['amber','pink','cyan','black'];
-      if (t && valid.indexOf(t) !== -1) document.documentElement.setAttribute('data-theme', t);
-    }catch(e){}
-  })();
-</script>
-
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
   @font-face{
     font-family:'MinecraftFive';
     src:url('assets/fonts/MinecraftFiveBold.otf') format('opentype');
@@ -74,15 +42,6 @@
     font-display:swap;
   }
 
-  /* ============================================================
-     THEME SYSTEM — 6 palettes total, switched via [data-theme] on
-     <html>. "lime" is the default and lives in :root (no attribute
-     needed); the other 5 override every variable :root defines, plus
-     a few theming-support variables (accent-rgb, shadow-rgb, cursor
-     icon, color-scheme) that exist purely so hardcoded rgba()/cursor
-     values elsewhere in the file can stay theme-aware instead of
-     silently staying lime forever.
-     ============================================================ */
   :root{
     --bg:            #0b0d11;
     --panel:         #12151c;
@@ -93,45 +52,10 @@
     --text-dim:      #93a8b5;
     --text-faint:    #5b6d78;
     --accent:        #bef264;
-    --accent-rgb:    190,242,100;
     --accent-soft:   rgba(190,242,100,.14);
     --ok:            #7fbf8f;
-    --ok-rgb:        127,191,143;
-    --shadow-rgb:    0,0,0;
-    --vignette-alpha:.55;
-    --cursor-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><g fill='%23e4eaef' stroke='%230b0d11' stroke-width='1'><rect x='2' y='2' width='2' height='2'/><rect x='2' y='4' width='2' height='2'/><rect x='2' y='6' width='2' height='2'/><rect x='2' y='8' width='2' height='2'/><rect x='2' y='10' width='2' height='2'/><rect x='4' y='4' width='2' height='2'/><rect x='4' y='6' width='2' height='2'/><rect x='4' y='8' width='2' height='2'/><rect x='6' y='6' width='2' height='2'/><rect x='6' y='8' width='2' height='2'/><rect x='4' y='10' width='2' height='2'/><rect x='6' y='11' width='2' height='2'/></g></svg>");
     --ease: cubic-bezier(.22,.85,.32,1);
-    color-scheme: dark;
   }
-
-  /* amber — the site's original accent, before it became lime */
-  [data-theme="amber"]{
-    --accent:#e3a857; --accent-rgb:227,168,87; --accent-soft:rgba(227,168,87,.14);
-  }
-  /* pink — same dark base, pale pink accent */
-  [data-theme="pink"]{
-    --accent:#f9a8d4; --accent-rgb:249,168,212; --accent-soft:rgba(249,168,212,.14);
-  }
-  /* cyan — same dark base, sky-blue accent */
-  [data-theme="cyan"]{
-    --accent:#38bdf8; --accent-rgb:56,189,248; --accent-soft:rgba(56,189,248,.14);
-  }
-  /* black — true OLED black instead of dark navy, monochrome accent */
-  [data-theme="black"]{
-    --bg:#000000; --panel:#0a0a0a; --panel-2:#111111;
-    --border:#242424; --border-soft:#1b1b1b;
-    --text:#f4f4f5; --text-dim:#9a9a9f; --text-faint:#5c5c61;
-    --accent:#f4f4f5; --accent-rgb:244,244,245; --accent-soft:rgba(244,244,245,.12);
-    --shadow-rgb:0,0,0; --vignette-alpha:.65;
-    --cursor-icon: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><g fill='%23f4f4f5' stroke='%23000000' stroke-width='1'><rect x='2' y='2' width='2' height='2'/><rect x='2' y='4' width='2' height='2'/><rect x='2' y='6' width='2' height='2'/><rect x='2' y='8' width='2' height='2'/><rect x='2' y='10' width='2' height='2'/><rect x='4' y='4' width='2' height='2'/><rect x='4' y='6' width='2' height='2'/><rect x='4' y='8' width='2' height='2'/><rect x='6' y='6' width='2' height='2'/><rect x='6' y='8' width='2' height='2'/><rect x='4' y='10' width='2' height='2'/><rect x='6' y='11' width='2' height='2'/></g></svg>");
-  }
-  /* theme-switch smoothing note: components with their own `transition`
-     shorthand elsewhere in this file have background-color/border-color/
-     color merged directly into that existing list (searching for var(--ease)
-     transitions and editing them in place) rather than declared here —
-     a second competing `transition` rule would just lose the cascade to
-     whichever one is more specific and never actually apply. body's own
-     transition below covers the page background + default text color. */
 
   *{box-sizing:border-box;}
 
@@ -168,26 +92,14 @@
     position:relative;
     overflow-x:hidden;
     cursor:default;
-    transition:background-color .35s var(--ease), color .35s var(--ease);
   }
 
-  /* pixel cursor — themed per-palette via --cursor-icon, since the cursor
-     property can't reference a plain color var, only a full url() */
+  /* pixel cursor */
   body, a, button, input{
-    cursor: var(--cursor-icon) 2 2, auto;
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'><g fill='%23e4eaef' stroke='%230b0d11' stroke-width='1'><rect x='2' y='2' width='2' height='2'/><rect x='2' y='4' width='2' height='2'/><rect x='2' y='6' width='2' height='2'/><rect x='2' y='8' width='2' height='2'/><rect x='2' y='10' width='2' height='2'/><rect x='4' y='4' width='2' height='2'/><rect x='4' y='6' width='2' height='2'/><rect x='4' y='8' width='2' height='2'/><rect x='6' y='6' width='2' height='2'/><rect x='6' y='8' width='2' height='2'/><rect x='4' y='10' width='2' height='2'/><rect x='6' y='11' width='2' height='2'/></g></svg>") 2 2, auto;
   }
 
-  /* ---- accessibility: skip straight to the console, bypassing all the
-     decorative boot/avatar/player content for keyboard & screen-reader users ---- */
-  .skip-link{
-    position:fixed; top:-100px; left:14px; z-index:10002;
-    background:var(--accent); color:var(--bg); padding:8px 14px; border-radius:6px;
-    font-size:11px; font-weight:700; text-decoration:none;
-    transition:top .2s var(--ease);
-  }
-  .skip-link:focus{ top:14px; }
-
-  /* ---- top-right control corner: theme + language + sound ---- */
+  /* ---- top-right control corner: language + sound ---- */
   .ctrl-corner{
     position:fixed; top:14px; right:14px; z-index:10001;
     display:flex; gap:6px;
@@ -201,46 +113,7 @@
     transition:border-color .15s ease, color .15s ease, transform .15s ease, background-color .15s ease;
   }
   .ctrl-btn:hover{ border-color:var(--accent); color:var(--accent); background:var(--accent-soft); transform:translateY(-1px); }
-  .ctrl-btn:active{ transform:translateY(0) scale(.92); }
   @media (max-width:480px){ .ctrl-corner{ top:8px; right:8px; } .ctrl-btn{ height:24px; font-size:9px; min-width:28px; } }
-
-  /* ---- theme picker: a small swatch-dot button that opens a popover of
-     6 circular swatches. The dot itself always reflects the current theme's
-     accent, so the button doubles as a status indicator. ---- */
-  .theme-btn{ position:relative; }
-  .theme-btn-dot{
-    width:13px; height:13px; border-radius:50%;
-    background:var(--accent); box-shadow:0 0 0 1px var(--border) inset;
-    transition:background-color .2s ease;
-  }
-  .theme-popover{
-    position:absolute; top:calc(100% + 8px); right:0;
-    display:flex; gap:8px; padding:8px;
-    background:var(--panel); border:1px solid var(--border); border-radius:8px;
-    box-shadow:0 14px 30px -10px rgba(var(--shadow-rgb),.55);
-    opacity:0; visibility:hidden; transform:translateY(-6px) scale(.96);
-    transition:opacity .2s var(--ease), transform .2s var(--ease), visibility 0s linear .2s;
-    z-index:10002;
-  }
-  .theme-popover.open{
-    opacity:1; visibility:visible; transform:translateY(0) scale(1);
-    transition:opacity .2s var(--ease), transform .2s var(--ease), visibility 0s linear 0s;
-  }
-  .theme-swatch{
-    width:22px; height:22px; border-radius:50%; padding:0; cursor:pointer;
-    background:var(--sw-bg, var(--sw)); border:2px solid transparent;
-    box-shadow:0 0 0 1px var(--border) inset, inset 0 0 0 6px var(--sw);
-    transition:transform .15s var(--ease), box-shadow .15s ease;
-  }
-  .theme-swatch:hover{ transform:scale(1.12); }
-  .theme-swatch:active{ transform:scale(.94); }
-  .theme-swatch.active{ box-shadow:0 0 0 1px var(--sw) inset, inset 0 0 0 6px var(--sw), 0 0 0 2px var(--panel), 0 0 0 4px var(--sw); }
-  .theme-swatch[data-theme="lime"]{ --sw:#bef264; }
-  .theme-swatch[data-theme="amber"]{ --sw:#e3a857; }
-  .theme-swatch[data-theme="pink"]{ --sw:#f9a8d4; }
-  .theme-swatch[data-theme="cyan"]{ --sw:#38bdf8; }
-  .theme-swatch[data-theme="black"]{ --sw:#f4f4f5; --sw-bg:#000; }
-  @media (max-width:480px){ .theme-popover{ right:auto; left:0; } }
 
   /* ---- entry gate: click/tap/key anywhere to reveal the site + start music ---- */
   #gate{
@@ -288,14 +161,14 @@
   @keyframes gridshift{ from{ background-position:0 0, 0 0; } to{ background-position:42px 84px, 42px 84px; } }
   .bg-glow{
     position:fixed; top:-10%; right:-10%; width:60vmax; height:60vmax;
-    background:radial-gradient(circle, rgba(var(--accent-rgb),.10) 0%, transparent 65%);
+    background:radial-gradient(circle, rgba(190,242,100,.10) 0%, transparent 65%);
     filter:blur(10px); pointer-events:none;
     animation:drift 20s ease-in-out infinite alternate;
   }
   @keyframes drift{ from{ transform:translate(0,0) scale(1); } to{ transform:translate(-5%, 5%) scale(1.08); } }
   .bg-vignette{
     position:fixed; inset:0;
-    background:radial-gradient(ellipse 90% 80% at 50% 40%, transparent 55%, rgba(var(--shadow-rgb),var(--vignette-alpha)) 100%);
+    background:radial-gradient(ellipse 90% 80% at 50% 40%, transparent 55%, rgba(0,0,0,.55) 100%);
     pointer-events:none;
   }
   #particles{ position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:1; }
@@ -328,11 +201,11 @@
     background:var(--panel);
     border:1px solid var(--border);
     border-radius:10px;
-    box-shadow:0 30px 80px -20px rgba(var(--shadow-rgb),.6), 0 0 0 1px rgba(255,255,255,.02) inset;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.02) inset;
     overflow:hidden;
     animation:rise-in .6s var(--ease) both;
     transform-style:preserve-3d;
-    transition:transform .25s var(--ease), background-color .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);
+    transition:transform .25s var(--ease);
     will-change:transform;
   }
   @keyframes rise-in{ from{ opacity:0; transform:translateY(18px) scale(.97); } to{ opacity:1; transform:translateY(0) scale(1); } }
@@ -357,8 +230,6 @@
 
   #profile{ display:none; }
   #profile.show{ display:block; animation:appear .45s ease both; }
-  #profile.show{ transition:opacity .18s ease; }
-  #profile.lang-swap{ opacity:0; }
 
   .head{ display:flex; gap:14px; align-items:flex-start; margin-bottom:16px; }
   .avatar-wrap{ position:relative; flex-shrink:0; }
@@ -375,7 +246,7 @@
 
   .id-block{ min-width:0; flex:1; }
   .name-row{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-  .name{ display:inline-block; font-size:20px; font-weight:700; color:var(--text); animation:fadeslide .4s ease .05s both; }
+  .name{ font-size:20px; font-weight:700; color:var(--text); animation:fadeslide .4s ease .05s both; }
   @keyframes fadeslide{ from{ opacity:0; transform:translateX(-6px);} to{ opacity:1; transform:translateX(0);} }
 
   .badge{
@@ -384,12 +255,12 @@
     padding:3px 8px 3px 6px; border-radius:3px; animation:fadeslide .4s ease .12s both;
   }
   .badge.b-vacation .pulse{ width:6px; height:6px; border-radius:1px; background:var(--ok); animation:pulse 2s infinite; }
-  .badge.b-java{ color:var(--accent); border-color:var(--border); }
-  .badge.b-mc{ color:var(--ok); border-color:var(--border); }
+  .badge.b-java{ color:#bef264; border-color:#3d4f5a; }
+  .badge.b-mc{ color:#7fbf8f; border-color:#2e4a34; }
   @keyframes pulse{
-    0%{ box-shadow:0 0 0 0 rgba(var(--ok-rgb),.45); }
-    70%{ box-shadow:0 0 0 6px rgba(var(--ok-rgb),0); }
-    100%{ box-shadow:0 0 0 0 rgba(var(--ok-rgb),0); }
+    0%{ box-shadow:0 0 0 0 rgba(127,191,143,.45); }
+    70%{ box-shadow:0 0 0 6px rgba(127,191,143,0); }
+    100%{ box-shadow:0 0 0 0 rgba(127,191,143,0); }
   }
 
   .role{ margin-top:7px; font-size:12px; color:var(--accent); min-height:18px; }
@@ -456,7 +327,7 @@
     background:var(--panel); border:1px solid var(--border); color:var(--text-dim);
     font-size:9px; letter-spacing:.03em; white-space:nowrap; padding:4px 7px; border-radius:4px;
     opacity:0; pointer-events:none; transition:opacity .15s ease, transform .15s ease;
-    box-shadow:0 6px 16px -6px rgba(var(--shadow-rgb),.6);
+    box-shadow:0 6px 16px -6px rgba(0,0,0,.6);
   }
   .pbtn .ptip::after{
     content:""; position:absolute; top:100%; left:50%; transform:translateX(-50%);
@@ -520,17 +391,6 @@
   #console-out .c-cmd::before{ content:"guest@qweyns:~$ "; color:var(--accent); }
   #console-out a{ color:var(--accent); }
 
-  /* brief "typing" indicator before a command's response prints — a small
-     terminal-flavored nod rather than everything resolving instantly */
-  .typing-dots{ display:inline-flex; gap:3px; padding:2px 0; }
-  .typing-dots span{
-    width:4px; height:4px; border-radius:50%; background:var(--text-faint);
-    animation:typing-bounce 1s ease-in-out infinite;
-  }
-  .typing-dots span:nth-child(2){ animation-delay:.15s; }
-  .typing-dots span:nth-child(3){ animation-delay:.3s; }
-  @keyframes typing-bounce{ 0%,60%,100%{ opacity:.3; transform:translateY(0); } 30%{ opacity:1; transform:translateY(-2px); } }
-
   .socials{ display:flex; gap:10px; opacity:0; animation:fadeslide .4s ease .6s both; }
   .social-btn{
     width:44px; height:44px; display:flex; align-items:center; justify-content:center;
@@ -541,10 +401,9 @@
   .social-btn img{ width:23px; height:23px; display:block; object-fit:contain; }
   .social-btn:hover, .social-btn:focus-visible{
     transform:translateY(-3px); border-color:var(--accent);
-    box-shadow:0 0 0 1px var(--accent), 0 10px 20px -8px rgba(var(--accent-rgb),.5);
+    box-shadow:0 0 0 1px var(--accent), 0 10px 20px -8px rgba(190,242,100,.5);
     outline:none;
   }
-  .social-btn:active{ transform:translateY(-1px) scale(.95); }
   .social-btn .tip{
     position:absolute; bottom:-20px; left:50%; transform:translateX(-50%);
     font-size:9px; color:var(--text-faint); opacity:0; transition:opacity .15s ease;
@@ -563,32 +422,19 @@
   .restore-ad-btn:hover{ color:var(--accent); }
   .foot-utils .restore-ad-btn{ margin-left:0; }
 
-  /* smooth grow/shrink for the "show promo" footer button — it used to
-     just pop in/out instantly via the hidden attribute */
-  #restoreAdBtn{
-    opacity:0; max-width:0; overflow:hidden; white-space:nowrap;
-    transition: opacity .25s var(--ease), max-width .3s var(--ease);
-  }
-  #restoreAdBtn.is-visible{ opacity:1; max-width:160px; }
-
-  #achProgressText{ display:inline-block; }
-  #achProgressText.pulse-once{ animation:ach-pulse .5s var(--ease); }
-  @keyframes ach-pulse{ 0%{ color:var(--accent); transform:scale(1.12); } 100%{ color:inherit; transform:scale(1); } }
-
   .ad-panel{
     width:190px; flex-shrink:0; background:var(--panel);
     border:1px solid var(--border); padding:12px; position:relative;
-    /* mirrors .closing exactly (translateX -30px <-> 0) so opening and
-       closing read as the same motion run in reverse, not two different
-       animation languages stitched together */
-    animation:ad-slide .45s var(--ease) .15s both;
+    animation:rise-in .6s var(--ease) .1s both;
     opacity:1; transform:translateX(0);
+    /* opacity/transform run first (the visible "slide left"), the box
+       dimensions collapse a beat later so it reads as slide-then-close
+       rather than everything shrinking in place at once */
     transition: opacity .32s var(--ease), transform .32s var(--ease),
                 width .34s var(--ease) .14s, padding .34s var(--ease) .14s,
                 border-color .34s var(--ease) .14s, margin .34s var(--ease) .14s;
     overflow:hidden;
   }
-  @keyframes ad-slide{ from{ opacity:0; transform:translateX(-30px); } to{ opacity:1; transform:translateX(0); } }
   .ad-panel::before, .ad-panel::after{ content:""; position:absolute; width:6px; height:6px; background:var(--accent); opacity:.7; }
   .ad-panel::before{ top:-1px; left:-1px; }
   .ad-panel::after{ bottom:-1px; right:-1px; }
@@ -607,7 +453,6 @@
     transition:border-color .15s ease, color .15s ease, transform .15s ease;
   }
   .ad-close:hover{ border-color:var(--accent); color:var(--accent); transform:rotate(90deg); }
-  .ad-close:active{ transform:rotate(90deg) scale(.88); }
 
   .ad-tag{ display:flex; align-items:center; gap:6px; font-size:9px; color:var(--text-faint); letter-spacing:.08em; margin-bottom:12px; padding-right:16px; }
   .ad-tag .blink-dot{ width:5px; height:5px; background:var(--accent); animation:blink 1.1s step-end infinite; flex-shrink:0; }
@@ -657,42 +502,40 @@
   }
   .vb-dot{
     width:5px; height:5px; border-radius:50%; background:var(--accent); flex-shrink:0;
-    box-shadow:0 0 6px rgba(var(--accent-rgb),.55);
+    box-shadow:0 0 6px rgba(190,242,100,.55);
   }
 
-  /* ---- side columns: GitHub activity floats to the left of the terminal,
-     the ad floats to the right. Each carries a ghost copy of the views-badge
-     so its card's top edge lines up with the terminal's top edge instead of
-     the page's. Below 1180px there simply isn't reliable room for both a
-     left AND a right column without crowding or clipping, so everything
-     collapses into one full-width stack under the terminal instead. ---- */
-  .gh-col{ display:contents; }
+  /* ---- ad column: a ghost copy of the views-badge keeps the ad panel's
+     top edge lined up with the terminal's top edge instead of the page's ---- */
   .ad-col{ display:contents; }
-  .gh-col .views-badge.ghost, .ad-col .views-badge.ghost{ visibility:hidden; pointer-events:none; animation:none; }
-
-  @media (max-width:1179px){
-    .gh-col .views-badge.ghost, .ad-col .views-badge.ghost{ display:none; }
+  .ad-col .views-badge.ghost{ visibility:hidden; pointer-events:none; animation:none; }
+  @media (min-width:900px){
+    .ad-col{ display:flex; flex-direction:column; gap:14px; width:190px; flex-shrink:0; }
   }
+  @media (max-width:899px){
+    .ad-col .views-badge.ghost{ display:none; }
+  }
+  /* previously the whole ad-col collapsed once the ad panel finished closing,
+     so the terminal could re-center. Now that main-col centers itself
+     independently (see the 1100px block below) and the column also holds
+     the GitHub widget, collapsing the whole column would wrongly hide that
+     widget too — the dismissed ad-panel already hides itself via
+     .is-dismissed, which is enough. */
 
-  /* ---- true-centered terminal with a column on each side ----
-     main-col centers itself independently of both side columns (they're
-     positioned absolutely, out of flow), so opening/closing the ad — or
-     the GitHub widget failing to load — never shifts the terminal.
-     1180px leaves roughly 130px of breathing room past the minimum both
-     columns need, so neither ever clips off the viewport edge. */
-  @media (min-width:1180px){
+  /* ---- true-centered terminal on wide screens ----
+     Below this, .stage centers the (main-col + ad-col) pair together, which
+     visibly pushes the terminal left of the page's actual center whenever
+     the ad is showing. From here up there's reliably enough width to instead
+     center main-col on its own and float the ad column beside it — so the
+     terminal sits dead-center whether or not the ad is open, and closing it
+     never needs to shift anything else to compensate. 1100px leaves a safe
+     margin so the floated column never clips off the right edge. */
+  @media (min-width:1100px){
     .stage{ position:relative; width:auto; max-width:none; }
-    .gh-col{
-      display:flex; flex-direction:column; gap:14px; width:190px; flex-shrink:0;
-      position:absolute; top:0; right:100%; margin-right:18px;
-    }
-    .ad-col{
-      display:flex; flex-direction:column; gap:14px; width:190px; flex-shrink:0;
-      position:absolute; top:0; left:100%; margin-left:18px;
-    }
+    .ad-col{ position:absolute; top:0; left:100%; margin-left:18px; }
   }
 
-  @media (max-width:1179px){
+  @media (max-width:899px){
     .stage{ flex-direction:column; align-items:center; }
     .stage.ad-closed{ gap:16px; }
     .main-col{ max-width:100%; }
@@ -707,7 +550,7 @@
   .toast{
     background:var(--panel); border:1px solid var(--accent); border-radius:6px;
     padding:10px 16px; display:flex; align-items:center; gap:10px;
-    box-shadow:0 10px 30px -8px rgba(var(--shadow-rgb),.6);
+    box-shadow:0 10px 30px -8px rgba(0,0,0,.6);
     animation:toastin .4s var(--ease) both, toastout .4s ease 3.2s both;
   }
   @keyframes toastin{ from{ opacity:0; transform:translateY(-14px);} to{ opacity:1; transform:translateY(0);} }
@@ -716,32 +559,16 @@
   .toast-text{ font-size:11px; color:var(--text); line-height:1.6; }
   .toast-text b{ display:block; color:var(--accent); font-size:9px; letter-spacing:.06em; }
 
-  /* ---- shared fade/scale open+close for full-screen modals (game,
-     shortcuts) — previously these just snapped from display:none to
-     display:flex with no exit animation at all ---- */
-  .modal-overlay{
+  #game-overlay{
     position:fixed; inset:0; background:rgba(11,13,17,.9); z-index:9999;
-    display:flex; align-items:center; justify-content:center; padding:20px;
+    display:none; align-items:center; justify-content:center; padding:20px;
     backdrop-filter: blur(2px);
-    opacity:0; visibility:hidden; pointer-events:none;
-    transition: opacity .28s var(--ease), visibility 0s linear .28s;
   }
-  .modal-overlay.open{
-    opacity:1; visibility:visible; pointer-events:auto;
-    transition: opacity .28s var(--ease), visibility 0s linear 0s;
-  }
-  .modal-overlay .game-box, .modal-overlay .shortcuts-box{
-    transform:translateY(10px) scale(.97); opacity:0;
-    transition: transform .3s var(--ease), opacity .3s var(--ease);
-  }
-  .modal-overlay.open .game-box, .modal-overlay.open .shortcuts-box{
-    transform:translateY(0) scale(1); opacity:1;
-  }
-
-  #game-overlay{ }
+  #game-overlay.open{ display:flex; }
   .game-box{
     width:100%; max-width:420px; background:var(--panel); border:1px solid var(--accent);
     border-radius:10px; padding:16px; position:relative;
+    animation: rise-in .3s var(--ease) both;
   }
   .game-head{ display:flex; justify-content:space-between; align-items:center; font-size:11px; color:var(--text-dim); margin-bottom:10px; }
   .game-close{ background:none; border:1px solid var(--border); color:var(--text-dim); width:22px; height:22px; cursor:pointer; transition:border-color .15s ease, color .15s ease; }
@@ -751,7 +578,6 @@
     border:1px dashed var(--border); overflow:hidden; border-radius:6px;
   }
   .egg{ position:absolute; width:28px; height:28px; cursor:pointer; user-select:none; animation:eggpop .3s var(--ease); }
-  .egg-svg rect{ fill:var(--accent); }
   @keyframes eggpop{ from{ transform:scale(0);} to{ transform:scale(1);} }
   .game-foot{ display:flex; justify-content:space-between; font-size:11px; color:var(--text-dim); margin-top:10px; }
   .game-start{
@@ -799,23 +625,11 @@
   .gh-widget{
     background:var(--panel); border:1px solid var(--border); border-radius:6px;
     padding:12px; position:relative;
-    animation:ad-slide .45s var(--ease) .3s both;
+    animation:rise-in .6s var(--ease) .15s both;
   }
   .gh-widget::before, .gh-widget::after{ content:""; position:absolute; width:6px; height:6px; background:var(--accent); opacity:.7; }
   .gh-widget::before{ top:-1px; left:-1px; }
   .gh-widget::after{ bottom:-1px; right:-1px; }
-  /* ~3 rows visible by default, rest reachable with our themed scrollbar —
-     content fades rather than snapping when it swaps (skeleton→loaded,
-     or a language switch) */
-  #ghBody{
-    max-height:112px; overflow-y:auto; padding-right:7px; margin-right:-7px;
-    transition:opacity .22s ease;
-    scrollbar-width:thin; scrollbar-color:var(--border) transparent;
-  }
-  #ghBody::-webkit-scrollbar{ width:5px; }
-  #ghBody::-webkit-scrollbar-track{ background:transparent; }
-  #ghBody::-webkit-scrollbar-thumb{ background:var(--border); border-radius:0; }
-  #ghBody::-webkit-scrollbar-thumb:hover{ background:var(--accent); }
   .gh-row{ display:flex; align-items:flex-start; gap:8px; }
   .gh-row + .gh-row{ margin-top:9px; }
   .gh-dot{ width:5px; height:5px; margin-top:5px; border-radius:1px; background:var(--accent); opacity:.7; flex-shrink:0; }
@@ -826,29 +640,96 @@
   .gh-skel{ height:10px; border-radius:2px; background:var(--border); animation:ghpulse 1.4s ease-in-out infinite; }
   .gh-skel + .gh-skel{ margin-top:8px; }
   @keyframes ghpulse{ 0%,100%{ opacity:.25; } 50%{ opacity:.55; } }
-  @media (max-width:1179px){ .gh-widget{ width:100%; max-width:560px; box-sizing:border-box; margin:0 auto; } }
+  @media (max-width:899px){ .gh-widget{ width:100%; max-width:560px; box-sizing:border-box; margin:0 auto; } }
 
-  /* ---- language breakdown — a GitHub-style segmented bar aggregated from
-     every non-fork repo's /languages endpoint (byte counts, not just each
-     repo's single primary language), so the proportions actually mean
-     something rather than just counting repos per language. ---- */
-  .lang-bar{
-    display:flex; height:9px; border-radius:5px; overflow:hidden;
-    background:var(--panel-2);
-    transition:opacity .22s ease;
+  /* Modern editorial finish: retain the terminal personality with calmer
+     surfaces, clearer hierarchy, and a more responsive two-column layout. */
+  :root{
+    --bg:#080b12;
+    --panel:rgba(17,22,33,.86);
+    --panel-2:rgba(24,31,44,.88);
+    --border:rgba(148,163,184,.18);
+    --border-soft:rgba(148,163,184,.11);
+    --text:#f1f5f9;
+    --text-dim:#a2afc0;
+    --text-faint:#728197;
+    --accent:#a3e635;
+    --accent-soft:rgba(163,230,53,.1);
+    --ok:#86efac;
   }
-  .lang-seg{
-    height:100%; flex-shrink:0;
-    transition:opacity .15s ease, width .35s var(--ease);
+  body{
+    font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:0;
+    background:
+      radial-gradient(ellipse at 16% 12%,rgba(56,189,248,.10),transparent 34rem),
+      radial-gradient(ellipse at 86% 78%,rgba(163,230,53,.08),transparent 32rem),
+      var(--bg);
   }
-  .lang-seg:hover{ opacity:.8; }
-  .lang-legend{
-    display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:11px;
-    transition:opacity .22s ease;
+  .bg-grid{opacity:.13;mask-image:linear-gradient(to bottom,black,transparent 82%)}
+  .bg-glow{background:radial-gradient(circle,rgba(163,230,53,.11),transparent 68%);filter:blur(24px)}
+  .stage{max-width:1020px;gap:22px;align-items:stretch}
+  .main-col{max-width:620px;align-items:stretch;gap:12px}
+  .term{
+    border-radius:20px;
+    border-color:rgba(148,163,184,.2);
+    background:linear-gradient(145deg,rgba(20,26,38,.96),rgba(12,17,27,.94));
+    box-shadow:0 32px 90px -38px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.04) inset;
   }
-  .lang-item{ display:flex; align-items:center; gap:5px; font-size:10px; color:var(--text-dim); }
-  .lang-dot{ width:7px; height:7px; border-radius:2px; flex-shrink:0; }
-  .lang-pct{ color:var(--text-faint); }
+  .term-bar{padding:13px 18px;background:rgba(255,255,255,.025);border-color:var(--border-soft)}
+  .dot{border-radius:50%;width:8px;height:8px}
+  .term-path{font-family:'DM Mono',ui-monospace,monospace;font-size:10px}
+  .term-meta{font-family:'DM Mono',ui-monospace,monospace}
+  .term-body{padding:28px 30px 24px}
+  .head{align-items:center;gap:18px;margin-bottom:22px}
+  .avatar-ring{inset:-5px;border-radius:17px;border-color:rgba(163,230,53,.65)}
+  .avatar{width:72px;height:72px;border-radius:14px;border-color:rgba(255,255,255,.1);image-rendering:auto}
+  .name{font-size:clamp(24px,4vw,30px);font-weight:800;letter-spacing:-.055em}
+  .badge{border-radius:999px;padding:5px 10px;font-size:9px;letter-spacing:.04em}
+  .role{font-family:'DM Mono',ui-monospace,monospace;font-size:11px;color:#c4f27a}
+  .about{font-size:13px;line-height:1.85;margin:18px 0 20px;padding:2px 0 2px 14px;border-color:var(--accent)}
+  .player,.prompt-line{border-radius:12px}
+  .player{padding:13px 14px;background:rgba(255,255,255,.035)}
+  .pbtn{border-radius:8px}
+  .pbtn#pPlay{background:var(--accent);border-color:var(--accent);color:#10150b}
+  .pbtn#pPlay:hover{background:#c3f66b;color:#10150b}
+  .prompt-line{padding:11px 13px;background:rgba(4,7,13,.38)}
+  .prompt-tag,.prompt-line input,#console-out{font-family:'DM Mono',ui-monospace,monospace}
+  .socials{gap:9px}
+  .social-btn{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.035)}
+  .social-btn:hover,.social-btn:focus-visible{box-shadow:0 0 0 3px rgba(163,230,53,.12),0 12px 28px -12px rgba(163,230,53,.45)}
+  .foot{font-family:'DM Mono',ui-monospace,monospace;font-size:9px}
+  .views-badge,.ad-panel,.gh-widget{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  .views-badge{border-radius:999px;padding:7px 13px;background:rgba(17,22,33,.75)}
+  .ad-col{display:flex;flex-direction:column;gap:14px;width:230px;flex-shrink:0}
+  .ad-panel,.gh-widget{width:100%;border-radius:16px;background:rgba(17,22,33,.82);padding:16px}
+  .ad-title{font-size:14px;font-weight:700;line-height:1.4;letter-spacing:-.02em}
+  .ad-body,.gh-label{font-size:11px;line-height:1.7}
+  .ad-cta{border-radius:8px;font-weight:700;padding:9px 12px}
+  .ad-close,.ctrl-btn,.back-to-top,.shortcuts-hint-btn{border-radius:10px}
+  .ctrl-btn{height:34px;min-width:38px;background:rgba(17,22,33,.8);backdrop-filter:blur(12px)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  @media (max-width:899px){
+    .stage{max-width:620px;flex-direction:column;align-items:stretch;gap:14px}
+    .main-col{max-width:none}
+    .ad-col{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+    .ad-panel{width:100%}
+    .views-badge.ghost{display:none}
+  }
+  @media (max-width:600px){
+    body{align-items:flex-start;padding:68px 14px 34px}
+    .stage{padding:0}
+    .term-body{padding:23px 20px 19px}
+    .ad-col{grid-template-columns:1fr}
+    .head{gap:15px}
+    .avatar{width:62px;height:62px}
+  }
+  @media (max-width:400px){
+    .term-body{padding:20px 15px 17px}
+    .name-row{gap:6px}
+    .badge{font-size:8px;padding:4px 8px}
+    .player-btns{gap:3px}
+  }
 
   /* ---- back to top ---- */
   .back-to-top{
@@ -857,20 +738,25 @@
     background:var(--panel); border:1px solid var(--border); color:var(--text-dim);
     display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0;
     opacity:0; transform:translateY(10px); pointer-events:none;
-    box-shadow:0 10px 24px -10px rgba(var(--shadow-rgb),.6);
+    box-shadow:0 10px 24px -10px rgba(0,0,0,.6);
     transition:opacity .25s var(--ease), transform .25s var(--ease), border-color .15s ease, color .15s ease;
   }
   .back-to-top.show{ opacity:1; transform:translateY(0); pointer-events:auto; }
   .back-to-top:hover{ border-color:var(--accent); color:var(--accent); }
-  .back-to-top:active{ transform:translateY(1px) scale(.92); }
   .back-to-top svg{ width:15px; height:15px; }
 
-  /* ---- keyboard shortcuts hint modal (press ?) — shares .modal-overlay's
-     fade/scale open+close, defined above ---- */
-  #shortcuts-overlay{ }
+  /* ---- keyboard shortcuts hint modal (press ?) — reuses the game modal's
+     visual language rather than duplicating it wholesale ---- */
+  #shortcuts-overlay{
+    position:fixed; inset:0; background:rgba(11,13,17,.9); z-index:9999;
+    display:none; align-items:center; justify-content:center; padding:20px;
+    backdrop-filter: blur(2px);
+  }
+  #shortcuts-overlay.open{ display:flex; }
   .shortcuts-box{
     width:100%; max-width:340px; background:var(--panel); border:1px solid var(--accent);
     border-radius:10px; padding:16px; position:relative;
+    animation: rise-in .3s var(--ease) both;
   }
   .shortcuts-row{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:7px 0; font-size:11.5px; color:var(--text-dim); border-bottom:1px solid var(--border-soft); }
   .shortcuts-row:last-child{ border-bottom:none; }
@@ -885,10 +771,9 @@
     background:var(--panel); border:1px solid var(--border); color:var(--text-faint);
     display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0;
     font-size:12px; font-weight:700;
-    transition:border-color .15s ease, color .15s ease, transform .15s ease;
+    transition:border-color .15s ease, color .15s ease;
   }
   .shortcuts-hint-btn:hover{ border-color:var(--accent); color:var(--accent); }
-  .shortcuts-hint-btn:active{ transform:scale(.9); }
 
   /* ---- matrix rain easter egg (console: type "matrix") ---- */
   #matrix-overlay{
@@ -896,24 +781,154 @@
     opacity:0; transition:opacity .5s ease;
   }
   #matrix-overlay.on{ opacity:1; }
+  /* Liquid glass: translucent surfaces with layered edge highlights. */
+  .term,.ad-panel,.gh-widget,.views-badge,.ctrl-btn,.back-to-top,.shortcuts-hint-btn,
+  .shortcuts-box,.game-box,.player,.prompt-line,.social-btn{
+    border-color:rgba(207,226,255,.19);
+    background-color:rgba(20,27,40,.62);
+    -webkit-backdrop-filter:blur(22px) saturate(155%);
+    backdrop-filter:blur(22px) saturate(155%);
+    box-shadow:0 18px 60px -34px rgba(0,0,0,.9),
+               0 1px 0 rgba(255,255,255,.13) inset,
+               0 0 0 1px rgba(255,255,255,.025);
+  }
+  .term{
+    position:relative;
+    background:linear-gradient(145deg,rgba(28,37,54,.72),rgba(12,18,29,.66));
+    box-shadow:0 36px 100px -42px rgba(0,0,0,.92),
+               0 1px 0 rgba(255,255,255,.14) inset,
+               0 0 0 1px rgba(255,255,255,.035);
+  }
+  .term::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;z-index:0;pointer-events:none;
+    background:linear-gradient(125deg,rgba(255,255,255,.075),transparent 25%,transparent 70%,rgba(163,230,53,.035));
+  }
+  .term-bar,.term-body{position:relative;z-index:1}
+  .term-bar{background:linear-gradient(90deg,rgba(255,255,255,.055),rgba(255,255,255,.012))}
+  .player,.prompt-line,.social-btn{background-color:rgba(255,255,255,.045)}
+  .player{border-color:rgba(207,226,255,.12)}
+  .prompt-line:focus-within{background:rgba(163,230,53,.09);border-color:rgba(190,242,100,.55)}
+  .ad-panel,.gh-widget,.views-badge{background-color:rgba(20,27,40,.56)}
+  .ad-panel::after,.gh-widget::after{background:rgba(190,242,100,.8);box-shadow:0 0 14px rgba(163,230,53,.3);pointer-events:none}
+  .ad-panel::before,.gh-widget::before{pointer-events:none}
+  .ctrl-btn:hover,.back-to-top:hover,.shortcuts-hint-btn:hover,.social-btn:hover{
+    background-color:rgba(163,230,53,.1);border-color:rgba(190,242,100,.48)
+  }
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .term,.ad-panel,.gh-widget,.views-badge,.ctrl-btn,.back-to-top,.shortcuts-hint-btn,
+    .shortcuts-box,.game-box,.player,.prompt-line,.social-btn{background:#141b28}
+  }
+  @media (prefers-reduced-transparency:reduce){
+    .term,.ad-panel,.gh-widget,.views-badge,.ctrl-btn,.back-to-top,.shortcuts-hint-btn,
+    .shortcuts-box,.game-box,.player,.prompt-line,.social-btn{
+      -webkit-backdrop-filter:none;backdrop-filter:none;background:#141b28
+    }
+  }
+  /* Animate light rather than blur: the glass stays crisp while the
+     specular reflection drifts across the surface. */
+  .term::after{
+    background:linear-gradient(115deg,transparent 25%,rgba(174,218,255,.025) 39%,
+      rgba(255,255,255,.13) 48%,rgba(190,242,100,.045) 55%,transparent 70%);
+    background-size:260% 100%;
+    animation:glass-reflection 9s ease-in-out infinite;
+  }
+  @keyframes glass-reflection{
+    0%,15%{background-position:100% 0;opacity:.35}
+    50%{opacity:1}
+    85%,100%{background-position:0% 0;opacity:.35}
+  }
+  .ad-panel,.gh-widget{
+    background-image:linear-gradient(125deg,rgba(180,215,255,.09),transparent 35%,
+      rgba(163,230,53,.045) 65%,transparent 85%);
+    background-size:220% 100%;
+    animation:rise-in .6s var(--ease) both,glass-edge 12s ease-in-out infinite alternate;
+  }
+  @keyframes glass-edge{from{background-position:0% 0}to{background-position:100% 0}}
+  .bg-glow{animation:glass-ambient 18s ease-in-out infinite alternate}
+  @keyframes glass-ambient{
+    from{transform:translate(0,0) scale(1)}
+    to{transform:translate(-9%,7%) scale(1.12)}
+  }
+  .pbtn,.social-btn,.ctrl-btn,.ad-cta,.restore-ad-btn,.game-start,.game-close,
+  .shortcuts-hint-btn,.back-to-top{
+    transition:color .2s ease,background-color .25s ease,border-color .25s ease,
+      box-shadow .3s ease,transform .25s var(--ease),opacity .25s ease;
+  }
+  .pbtn:active,.social-btn:active,.ctrl-btn:active,.ad-cta:active,.game-start:active{
+    transform:scale(.94)
+  }
+  .player:focus-within,.prompt-line:focus-within{
+    box-shadow:0 0 0 3px rgba(163,230,53,.08),0 1px 0 rgba(255,255,255,.12) inset
+  }
+  @media (prefers-reduced-motion:reduce){
+    .term::after,.ad-panel,.gh-widget,.bg-glow{animation:none !important}
+  }
+  @media (prefers-reduced-transparency:reduce){
+    .term::after,.ad-panel,.gh-widget{animation:none !important}
+    .term::after{display:none}
+  }
+  /* Shared glass language for the entire UI, including transient surfaces. */
+  :root{--glass-face:rgba(24,33,49,.72);--glass-rim:rgba(205,228,255,.23)}
+  .player,.prompt-line,.badge,.social-btn,.ctrl-btn,.pbtn,.views-badge,
+  .game-box,.shortcuts-box,.toast,.kbd,.game-close,.restore-ad-btn,.ad-cta,.game-start{
+    border:1px solid var(--glass-rim);
+    background-image:linear-gradient(135deg,rgba(255,255,255,.10),transparent 48%,rgba(166,205,255,.035));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 5px 18px -12px rgba(0,0,0,.8);
+  }
+  .game-box,.shortcuts-box,.toast{background-color:var(--glass-face);border-radius:18px;
+    -webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%)}
+  .badge,.kbd,.game-close,.pbtn,.restore-ad-btn{border-radius:9px}
+  .restore-ad-btn{padding:5px 9px;text-decoration:none;background-color:rgba(30,40,55,.55)}
+  .ad-cta,.game-start,.pbtn#pPlay{background-image:linear-gradient(145deg,rgba(255,255,255,.3),transparent 55%)}
+  .game-start{border-radius:10px}
+  #game-field{background:linear-gradient(140deg,rgba(110,155,210,.10),rgba(12,18,30,.55));border:1px solid var(--glass-rim);border-radius:13px}
+  #gate{background:radial-gradient(ellipse at 28% 30%,#183348,transparent 48%),
+    radial-gradient(ellipse at 75% 70%,#26351c,transparent 44%),#080b12;overflow:hidden}
+  #gate::before{opacity:.24;animation:gate-drift 16s ease-in-out infinite alternate}
+  .gate-inner{padding:26px 36px;border:1px solid var(--glass-rim);border-radius:22px;
+    background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(25,35,50,.5));
+    -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 24px 70px -32px #000;
+    animation:glass-float 4s ease-in-out infinite alternate}
+  @keyframes gate-drift{to{background-position:42px 84px,42px 84px}}
+  @keyframes glass-float{to{transform:translateY(-5px)}}
+  .badge,.kbd,.game-close,.pbtn,.restore-ad-btn,.social-btn,.ctrl-btn,.ad-cta,.game-start{
+    transition:transform .24s var(--ease),box-shadow .28s ease,border-color .24s ease,background-color .24s ease,color .24s ease;
+  }
+  .badge:hover,.kbd:hover,.game-close:hover,.pbtn:hover,.restore-ad-btn:hover,.social-btn:hover,
+  .ctrl-btn:hover,.ad-cta:hover,.game-start:hover{
+    border-color:rgba(190,242,100,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 20px -10px rgba(163,230,53,.35)
+  }
+  .badge,.avatar-wrap,.player-note,.vb-dot,.gh-dot,.blink-dot{transition:filter .3s ease,transform .3s var(--ease)}
+  .avatar-wrap:hover,.badge:hover{filter:drop-shadow(0 0 9px rgba(163,230,53,.22))}
+  .p-bar,.p-fill,.vbar{border-radius:999px}
+  .p-fill,.vbar{box-shadow:0 0 8px rgba(163,230,53,.25)}
+  .gh-row,.c-line,.shortcuts-row{transition:background-color .25s ease}
+  .gh-row:hover,.shortcuts-row:hover{background-color:rgba(180,215,255,.045)}
+  /* Pointer light is decorative and never intercepts input. */
+  .glass-light{position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:0;
+    background:radial-gradient(220px circle at var(--gx,50%) var(--gy,50%),rgba(210,232,255,.13),transparent 72%);
+    opacity:0;transition:opacity .4s ease}
+  .term:hover .glass-light,.gh-widget:hover .glass-light,.ad-panel:hover .glass-light,
+  .game-box:hover .glass-light,.shortcuts-box:hover .glass-light{opacity:1}
+  .gh-widget,.ad-panel,.game-box,.shortcuts-box{position:relative}
+  .gh-widget > :not(.glass-light),.ad-panel > :not(.glass-light),.game-box > :not(.glass-light),
+  .shortcuts-box > :not(.glass-light){position:relative;z-index:1}
+  .ad-panel > .ad-close{position:absolute}
+  @media (prefers-reduced-motion:reduce){
+    .gate-inner,#gate::before{animation:none !important}
+    .glass-light{display:none}
+  }
+  @media (prefers-reduced-transparency:reduce){
+    .gate-inner,.game-box,.shortcuts-box,.toast{background:#141b28;backdrop-filter:none;-webkit-backdrop-filter:none}
+    .glass-light{display:none}
+  }
 </style>
 </head>
 
 <body>
 
-<a href="#cmdInput" class="skip-link">Skip to console</a>
-
 <div class="ctrl-corner">
-  <button class="ctrl-btn theme-btn" id="themeToggle" type="button" title="Theme" aria-haspopup="true" aria-expanded="false">
-    <span class="theme-btn-dot" id="themeBtnDot"></span>
-  </button>
-  <div class="theme-popover" id="themePopover" role="menu" aria-label="Theme">
-    <button class="theme-swatch" data-theme="lime" title="Lime" role="menuitemradio"></button>
-    <button class="theme-swatch" data-theme="amber" title="Amber" role="menuitemradio"></button>
-    <button class="theme-swatch" data-theme="pink" title="Pink" role="menuitemradio"></button>
-    <button class="theme-swatch" data-theme="cyan" title="Cyan" role="menuitemradio"></button>
-    <button class="theme-swatch" data-theme="black" title="Black" role="menuitemradio"></button>
-  </div>
   <button class="ctrl-btn" id="langToggle" type="button" title="Language / Язык">RU</button>
   <button class="ctrl-btn" id="soundToggle" type="button" title="Sound / Звук">🔊</button>
 </div>
@@ -1039,27 +1054,8 @@
       <button class="restore-ad-btn" id="copyLinkBtn" type="button"><span id="copyLinkText">copy link</span></button>
       <button class="restore-ad-btn" id="saveContactBtn" type="button"><span id="saveContactText">save contact</span></button>
       <button class="restore-ad-btn" id="achProgressBtn" type="button" title="type 'achievements' in the console">
-        <span id="achProgressText">achievements: 0/9</span>
+        <span id="achProgressText">achievements: 0/8</span>
       </button>
-    </div>
-  </div>
-
-  <div class="gh-col">
-    <div class="views-badge ghost" aria-hidden="true"><span class="vb-dot"></span><span>–</span></div>
-    <div class="gh-widget" id="ghWidget">
-      <div class="ad-tag"><span class="blink-dot"></span><span id="ghLabelText">GITHUB ACTIVITY</span></div>
-      <div id="ghBody">
-        <div class="gh-skel" style="width:88%"></div>
-        <div class="gh-skel" style="width:62%"></div>
-      </div>
-    </div>
-
-    <div class="gh-widget" id="langWidget">
-      <div class="ad-tag"><span class="blink-dot"></span><span id="langLabelText">LANGUAGES</span></div>
-      <div class="lang-bar" id="langBar"></div>
-      <div class="lang-legend" id="langLegend">
-        <div class="gh-skel" style="width:70%"></div>
-      </div>
     </div>
   </div>
 
@@ -1073,6 +1069,14 @@
       </div>
       <div class="ad-slot" id="adSlot"></div>
     </div>
+
+    <div class="gh-widget" id="ghWidget">
+      <div class="ad-tag"><span class="blink-dot"></span><span id="ghLabelText">GITHUB ACTIVITY</span></div>
+      <div id="ghBody">
+        <div class="gh-skel" style="width:88%"></div>
+        <div class="gh-skel" style="width:62%"></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1082,7 +1086,7 @@
 
 <button class="shortcuts-hint-btn" id="shortcutsHintBtn" aria-label="keyboard shortcuts" title="keyboard shortcuts (?)" type="button">?</button>
 
-<div id="shortcuts-overlay" class="modal-overlay">
+<div id="shortcuts-overlay">
   <div class="shortcuts-box" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitleText">
     <div class="game-head">
       <span id="shortcutsTitleText">KEYBOARD SHORTCUTS</span>
@@ -1098,7 +1102,7 @@
 
 <canvas id="matrix-overlay" aria-hidden="true"></canvas>
 
-<div id="game-overlay" class="modal-overlay">
+<div id="game-overlay">
   <div class="game-box" role="dialog" aria-modal="true" aria-labelledby="gameTitleText">
     <div class="game-head">
       <span id="gameTitleText">SMASH THE EGG</span>
@@ -1117,77 +1121,6 @@
 <audio id="audio" preload="metadata"></audio>
 
 <script>
-/* ============================================================
-   theme system — 6 palettes, persisted to localStorage. The actual
-   <html data-theme="..."> attribute is already set before first paint
-   by the tiny inline script in <head> (avoids a flash of the old
-   theme); this module just wires up the picker UI and keeps anything
-   in JS (canvas trail, egg SVG) that can't read CSS vars directly
-   in sync with whichever theme is active.
-   ============================================================ */
-const THEME_NAMES = ['lime','amber','pink','cyan','black'];
-function themeStorageGet(key){ try { return localStorage.getItem(key); } catch(e){ return null; } }
-function themeStorageSet(key, val){ try { localStorage.setItem(key, val); } catch(e){} }
-
-let _accentRgbCache = null;
-function getAccentRgbCached(){
-  if (!_accentRgbCache){
-    _accentRgbCache = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim() || '190,242,100';
-  }
-  return _accentRgbCache;
-}
-
-function applyTheme(name, persist){
-  if (!THEME_NAMES.includes(name)) name = 'lime';
-  if (name === 'lime'){ document.documentElement.removeAttribute('data-theme'); }
-  else { document.documentElement.setAttribute('data-theme', name); }
-  _accentRgbCache = null; // invalidate — next trail frame re-reads the new theme's accent
-  if (persist) themeStorageSet('qweyns_theme', name);
-  const popover = document.getElementById('themePopover');
-  if (popover){
-    popover.querySelectorAll('.theme-swatch').forEach(sw => {
-      sw.classList.toggle('active', sw.dataset.theme === name);
-    });
-  }
-}
-
-(function initThemePicker(){
-  const btn = document.getElementById('themeToggle');
-  const popover = document.getElementById('themePopover');
-  if (!btn || !popover) return;
-
-  const current = document.documentElement.getAttribute('data-theme') || 'lime';
-  applyTheme(current, false);
-
-  function closePopover(){
-    popover.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
-  }
-  function openPopover(){
-    popover.classList.add('open');
-    btn.setAttribute('aria-expanded', 'true');
-  }
-
-  btn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    popover.classList.contains('open') ? closePopover() : openPopover();
-  });
-  document.addEventListener('click', (e) => {
-    if (popover.classList.contains('open') && !popover.contains(e.target) && e.target !== btn){
-      closePopover();
-    }
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && popover.classList.contains('open')) closePopover();
-  });
-  popover.querySelectorAll('.theme-swatch').forEach(sw => {
-    sw.addEventListener('click', () => {
-      applyTheme(sw.dataset.theme, true);
-      closePopover();
-    });
-  });
-})();
-
 /* ============================================================
    language-independent config: links, tracks, counter key
    ============================================================ */
@@ -1259,9 +1192,6 @@ const I18N = {
     ghLabel: 'GITHUB ACTIVITY',
     ghUnavailable: 'Activity feed unavailable right now',
     ghViewProfile: 'view on GitHub →',
-    langLabel: 'LANGUAGES',
-    langOther: 'Other',
-    langUnavailable: 'Language stats unavailable right now',
     ghJustNow: 'just now',
     ghMinsAgo: (n) => `${n}m ago`,
     ghHoursAgo: (n) => `${n}h ago`,
@@ -1327,9 +1257,6 @@ const I18N = {
     ghLabel: 'GITHUB-АКТИВНОСТЬ',
     ghUnavailable: 'Лента активности сейчас недоступна',
     ghViewProfile: 'открыть GitHub →',
-    langLabel: 'ЯЗЫКИ',
-    langOther: 'Другое',
-    langUnavailable: 'Статистика по языкам сейчас недоступна',
     ghJustNow: 'только что',
     ghMinsAgo: (n) => `${n} мин назад`,
     ghHoursAgo: (n) => `${n} ч назад`,
@@ -1421,6 +1348,15 @@ tick(); setInterval(tick, 15000);
 /* cache the last known count so switching language re-renders the
    suffix text instantly without re-hitting the counter API */
 let lastViewsState = null; // { kind: 'remote'|'local'|'na', value: number }
+function fetchWithTimeout(url, options = {}, timeoutMs = 8000){
+  if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'){
+    return fetch(url, { ...options, signal: AbortSignal.timeout(timeoutMs) });
+  }
+  if (typeof AbortController === 'undefined') return fetch(url, options);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  return fetch(url, { ...options, signal: controller.signal }).finally(() => clearTimeout(timer));
+}
 function renderViewsText(){
   const el = $('#viewsText');
   if (!el) return;
@@ -1443,9 +1379,10 @@ function renderViewsText(){
 
   try{
     const endpoint = alreadyCounted ? 'get' : 'hit';
-    const res = await fetch(`https://countapi.mileshilliard.com/api/v1/${endpoint}/${counterKey}`);
+    const res = await fetchWithTimeout(`https://countapi.mileshilliard.com/api/v1/${endpoint}/${counterKey}`);
     if (!res.ok) throw new Error('bad response');
     const data = await res.json();
+    if (!Number.isSafeInteger(data.value) || data.value < 0) throw new Error('invalid counter value');
     lastViewsState = { kind: 'remote', value: data.value };
     if (!alreadyCounted){ try{ localStorage.setItem(seenFlag, '1'); }catch(e){} }
   }catch(e){
@@ -1520,7 +1457,7 @@ function renderViewsText(){
       const age = (now - d.t) / 600;
       const alpha = (1 - age) * 0.8;
       const size = 4 * (1 - age * 0.7);
-      ctx.fillStyle = `rgba(${getAccentRgbCached()},${alpha})`;
+      ctx.fillStyle = `rgba(190,242,100,${alpha})`;
       ctx.fillRect(d.x - size/2, d.y - size/2, size, size);
     }
     if (dots.length) raf = requestAnimationFrame(draw);
@@ -1594,20 +1531,10 @@ let rerenderCurrentAd = () => {};
 
   const closedBefore = storageGet(AD_CLOSED_KEY) === '1';
   const restoreBtn = $('#restoreAdBtn');
-  function setRestoreBtnVisible(show){
-    if (!restoreBtn) return;
-    if (show){
-      restoreBtn.hidden = false;
-      requestAnimationFrame(() => restoreBtn.classList.add('is-visible'));
-    } else {
-      restoreBtn.classList.remove('is-visible');
-      setTimeout(() => { restoreBtn.hidden = true; }, 300);
-    }
-  }
   if (closedBefore){
     panel.classList.add('is-dismissed');
     stage.classList.add('ad-closed');
-    setRestoreBtnVisible(true);
+    if (restoreBtn) restoreBtn.hidden = false;
   }
 
   function renderItem(ad){
@@ -1666,7 +1593,7 @@ let rerenderCurrentAd = () => {};
   function openAds(){
     panel.classList.remove('is-dismissed', 'closing');
     stage.classList.remove('ad-closed');
-    setRestoreBtnVisible(false);
+    if (restoreBtn) restoreBtn.hidden = true;
     show(idx);
     startRotation();
   }
@@ -1699,7 +1626,7 @@ let rerenderCurrentAd = () => {};
     panel.classList.add('closing');
     stage.classList.add('ad-closed');
     storageSet(AD_CLOSED_KEY, '1');
-    setRestoreBtnVisible(true);
+    if (restoreBtn) restoreBtn.hidden = false;
     setTimeout(() => {
       panel.classList.add('is-dismissed');
     }, 480);
@@ -1990,22 +1917,18 @@ function storageGetGlobal(key){ try { return localStorage.getItem(key); } catch(
 function storageSetGlobal(key, val){ try { localStorage.setItem(key, val); } catch(e){} }
 
 const TOTAL_ACHIEVEMENTS = Object.keys(ACHIEVEMENTS).length;
-let lastAchProgressCount = -1;
 function updateAchProgress(){
   const el = $('#achProgressText');
-  if (!el) return;
-  el.textContent = t().achProgress(unlocked.size, TOTAL_ACHIEVEMENTS);
-  // small pulse when the count actually goes up, so a new unlock reads as
-  // a change here too, not just in the toast
-  if (lastAchProgressCount >= 0 && unlocked.size > lastAchProgressCount){
-    el.classList.remove('pulse-once');
-    void el.offsetWidth; // restart the animation
-    el.classList.add('pulse-once');
-  }
-  lastAchProgressCount = unlocked.size;
+  if (el) el.textContent = t().achProgress(unlocked.size, TOTAL_ACHIEVEMENTS);
 }
 
-const unlocked = new Set(JSON.parse(storageGetGlobal('qweyns_achievements') || '[]'));
+function readUnlockedAchievements(){
+  try{
+    const value = JSON.parse(storageGetGlobal('qweyns_achievements') || '[]');
+    return new Set(Array.isArray(value) ? value.filter(id => typeof id === 'string' && Object.hasOwn(ACHIEVEMENTS, id)) : []);
+  }catch(e){ return new Set(); }
+}
+const unlocked = readUnlockedAchievements();
 function unlock(id, descOverride){
   if (unlocked.has(id)) return;
   unlocked.add(id);
@@ -2124,7 +2047,7 @@ function spawnEgg(){
   gameField.querySelectorAll('.egg').forEach(e => e.remove());
   const egg = document.createElement('div');
   egg.className = 'egg';
-  egg.innerHTML = `<svg class="egg-svg" viewBox="0 0 8 8" width="28" height="28"><rect x="2" y="0" width="4" height="1"/><rect x="1" y="1" width="6" height="1"/><rect x="0" y="2" width="8" height="4"/><rect x="1" y="6" width="6" height="1"/><rect x="2" y="7" width="4" height="1"/></svg>`;
+  egg.innerHTML = `<svg viewBox="0 0 8 8" width="28" height="28"><rect x="2" y="0" width="4" height="1" fill="#bef264"/><rect x="1" y="1" width="6" height="1" fill="#bef264"/><rect x="0" y="2" width="8" height="4" fill="#bef264"/><rect x="1" y="6" width="6" height="1" fill="#bef264"/><rect x="2" y="7" width="4" height="1" fill="#bef264"/></svg>`;
   const fw = gameField.clientWidth - 30, fh = gameField.clientHeight - 30;
   egg.style.left = (Math.random() * fw) + 'px';
   egg.style.top = (Math.random() * fh) + 'px';
@@ -2179,62 +2102,21 @@ const COMMANDS = {
   // are handled: something worth stumbling onto rather than reading in a list
   matrix: () => { runMatrixRain(); unlock('matrix'); return null; },
 };
-const cmdHistory = [];
-let historyIndex = -1;
-
-function showTyping(callback){
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced){ callback(); return; }
-  const d = document.createElement('div');
-  d.className = 'c-line c-typing';
-  d.innerHTML = '<span class="typing-dots"><span></span><span></span><span></span></span>';
-  out.appendChild(d);
-  out.classList.add('open');
-  out.scrollTop = out.scrollHeight;
-  setTimeout(() => {
-    d.remove();
-    callback();
-  }, 220 + Math.random() * 180);
-}
-
 input.addEventListener('keydown', (e) => {
   keySound();
-
-  if (e.key === 'ArrowUp'){
-    if (!cmdHistory.length) return;
-    e.preventDefault();
-    historyIndex = historyIndex === -1 ? cmdHistory.length - 1 : Math.max(0, historyIndex - 1);
-    input.value = cmdHistory[historyIndex];
-    input.setSelectionRange(input.value.length, input.value.length);
-    return;
-  }
-  if (e.key === 'ArrowDown'){
-    if (!cmdHistory.length || historyIndex === -1) return;
-    e.preventDefault();
-    historyIndex++;
-    if (historyIndex >= cmdHistory.length){ historyIndex = -1; input.value = ''; }
-    else input.value = cmdHistory[historyIndex];
-    input.setSelectionRange(input.value.length, input.value.length);
-    return;
-  }
   if (e.key !== 'Enter') return;
-
   const raw = input.value.trim();
   if (!raw) return;
-  cmdHistory.push(raw);
-  historyIndex = -1;
-  printLine(`<span class="c-cmd">${raw}</span>`);
+  printLine(`<span class="c-cmd">${escapeHtml(raw)}</span>`);
   const cmd = raw.toLowerCase().split(' ')[0];
   const handler = COMMANDS[cmd];
+  if (handler){
+    const res = handler();
+    if (res) printLine(escapeHtml(res).replace(/\n/g,'<br>'));
+  } else {
+    printLine(escapeHtml(t().cNotFound(cmd)));
+  }
   input.value = '';
-  showTyping(() => {
-    if (handler){
-      const res = handler();
-      if (res) printLine(res.replace(/\n/g,'<br>'));
-    } else {
-      printLine(t().cNotFound(cmd));
-    }
-  });
 });
 
 /* ============================================================
@@ -2269,7 +2151,6 @@ function applyLang(lang){
   $('#gateSub').textContent = t().gateSub;
   updateAchProgress();
   $('#ghLabelText').textContent = t().ghLabel;
-  $('#langLabelText').textContent = t().langLabel;
   $('#shortcutsTitleText').textContent = t().shortcutsTitle;
   $('#scPlayPause').textContent = t().scPlayPause;
   $('#scPrevNext').textContent = t().scPrevNext;
@@ -2278,7 +2159,6 @@ function applyLang(lang){
   $('#scThisMenu').textContent = t().scThisMenu;
   $('#saveContactText').textContent = t().saveContact;
   renderGithubActivity();
-  renderLangStats();
 
   startRoleTyping();
   renderViewsText();
@@ -2286,19 +2166,7 @@ function applyLang(lang){
 }
 $('#langToggle').addEventListener('click', () => {
   clickSound();
-  const newLang = currentLang === 'en' ? 'ru' : 'en';
-  const profile = $('#profile');
-  // brief cross-fade instead of every label snapping to the new language
-  // at once — this is the one re-render that touches nearly the whole card
-  if (profile && profile.classList.contains('show')){
-    profile.classList.add('lang-swap');
-    setTimeout(() => {
-      applyLang(newLang);
-      profile.classList.remove('lang-swap');
-    }, 160);
-  } else {
-    applyLang(newLang);
-  }
+  applyLang(currentLang === 'en' ? 'ru' : 'en');
 });
 // set the button's initial label to the *other* language before first paint-relevant interaction
 $('#langToggle').textContent = currentLang === 'en' ? 'RU' : 'EN';
@@ -2345,7 +2213,7 @@ $('#achProgressBtn').addEventListener('click', () => {
   input.focus();
   printLine(`<span class="c-cmd">achievements</span>`);
   const res = COMMANDS.achievements();
-  if (res) printLine(res.replace(/\n/g,'<br>'));
+  if (res) printLine(escapeHtml(res).replace(/\n/g,'<br>'));
 });
 
 /* ============================================================
@@ -2358,6 +2226,7 @@ function escapeHtml(s){
 }
 function ghTimeAgo(iso){
   const diffMs = Date.now() - new Date(iso).getTime();
+  if (!Number.isFinite(diffMs)) return t().ghUnavailable;
   const mins = Math.floor(diffMs / 60000);
   if (mins < 1) return t().ghJustNow;
   if (mins < 60) return t().ghMinsAgo(mins);
@@ -2384,28 +2253,16 @@ function ghDescribe(ev){
 function renderGithubActivity(){
   const body = $('#ghBody');
   if (!body) return;
-
-  // fade the swap instead of snapping — matters most on language switch,
-  // since that's a re-render of already-visible content
-  function applyContent(html){
-    const doSwap = () => { body.innerHTML = html; body.style.opacity = '1'; };
-    if (body.childElementCount === 0){ doSwap(); return; }
-    body.style.opacity = '0';
-    setTimeout(doSwap, 180);
-  }
-
   if (ghFetchFailed || (ghEventsCache && !ghEventsCache.length)){
-    applyContent(`<div class="gh-row"><div>
+    body.innerHTML = `<div class="gh-row"><div>
       <div class="gh-label">${t().ghUnavailable}</div>
       <div class="gh-sub"><a class="gh-link" href="https://github.com/qweyns" target="_blank" rel="noopener noreferrer">${t().ghViewProfile}</a></div>
-    </div></div>`);
+    </div></div>`;
     return;
   }
   if (!ghEventsCache) return; // still loading — skeleton stays as-is
-  // show up to 8 — about 3 fit in view at once, the rest is one scroll away
-  // via the themed scrollbar instead of being hidden entirely
-  const top = ghEventsCache.slice(0, 8);
-  applyContent(top.map(ev => `
+  const top = ghEventsCache.slice(0, 3);
+  body.innerHTML = top.map(ev => `
     <div class="gh-row">
       <div class="gh-dot"></div>
       <div>
@@ -2413,111 +2270,17 @@ function renderGithubActivity(){
         <div class="gh-sub">${ghTimeAgo(ev.created_at)}</div>
       </div>
     </div>
-  `).join(''));
+  `).join('');
 }
 (function loadGithubActivity(){
   if (!$('#ghWidget')) return;
-  fetch('https://api.github.com/users/qweyns/events/public')
+  fetchWithTimeout('https://api.github.com/users/qweyns/events/public')
     .then(res => { if (!res.ok) throw new Error('bad status'); return res.json(); })
     .then(events => {
-      ghEventsCache = Array.isArray(events) ? events : [];
+      ghEventsCache = Array.isArray(events) ? events.filter(ev => ev && typeof ev === 'object' && typeof ev.created_at === 'string' && Number.isFinite(Date.parse(ev.created_at)) && typeof ev.type === 'string') : [];
       renderGithubActivity();
     })
     .catch(() => { ghFetchFailed = true; renderGithubActivity(); });
-})();
-
-/* ============================================================
-   language breakdown — aggregated across every non-fork repo's real
-   byte counts (not just each repo's single "primary language"), cached
-   in localStorage so a repeat visit within a few hours doesn't re-spend
-   ~N+1 API calls against the unauthenticated 60/hr GitHub rate limit.
-   ============================================================ */
-const LANG_COLORS = {
-  Java:'#b07219', JavaScript:'#f1e05a', TypeScript:'#3178c6', HTML:'#e34c26',
-  CSS:'#563d7c', Python:'#3572A5', Kotlin:'#A97BFF', Shell:'#89e051',
-  Dockerfile:'#384d54', C:'#555555', 'C++':'#f34b7d', 'C#':'#178600',
-  Lua:'#000080', Rust:'#dea584', Go:'#00ADD8', PHP:'#4F5D95', Ruby:'#701516',
-  Batchfile:'#C1F12E', Vue:'#41b883', SCSS:'#c6538c', Markdown:'#083fa1',
-  Groovy:'#4298b8', Dart:'#00B4AB', Swift:'#F05138',
-};
-function langColor(name){ return LANG_COLORS[name] || 'var(--text-faint)'; }
-
-let langStatsTotals = null, langFetchFailed = false;
-const LANG_CACHE_KEY = 'qweyns_lang_stats_v1';
-const LANG_CACHE_TTL = 6 * 60 * 60 * 1000; // 6h — languages don't shift fast enough to need fresher data than that
-
-function renderLangStats(){
-  const bar = $('#langBar');
-  const legend = $('#langLegend');
-  if (!bar || !legend) return;
-
-  if (langFetchFailed || (langStatsTotals && !Object.keys(langStatsTotals).length)){
-    bar.innerHTML = '';
-    legend.innerHTML = `<div class="gh-row"><div>
-      <div class="gh-label">${t().langUnavailable}</div>
-      <div class="gh-sub"><a class="gh-link" href="https://github.com/qweyns" target="_blank" rel="noopener noreferrer">${t().ghViewProfile}</a></div>
-    </div></div>`;
-    return;
-  }
-  if (!langStatsTotals) return; // still loading — skeleton stays as-is
-
-  const sum = Object.values(langStatsTotals).reduce((a, b) => a + b, 0);
-  if (!sum) return;
-  const entries = Object.entries(langStatsTotals).sort((a, b) => b[1] - a[1]);
-  const top = entries.slice(0, 5);
-  const restBytes = entries.slice(5).reduce((a, [, v]) => a + v, 0);
-  if (restBytes > 0) top.push([t().langOther, restBytes]);
-
-  bar.innerHTML = top.map(([name, bytes]) => {
-    const pct = (bytes / sum * 100);
-    return `<span class="lang-seg" style="width:${pct}%;background:${langColor(name)}" title="${escapeHtml(name)} — ${pct.toFixed(1)}%"></span>`;
-  }).join('');
-
-  legend.innerHTML = top.map(([name, bytes]) => {
-    const pct = (bytes / sum * 100);
-    return `<div class="lang-item"><span class="lang-dot" style="background:${langColor(name)}"></span><span>${escapeHtml(name)}</span><span class="lang-pct">${pct.toFixed(1)}%</span></div>`;
-  }).join('');
-}
-
-(function loadLanguageStats(){
-  if (!$('#langWidget')) return;
-
-  try{
-    const raw = localStorage.getItem(LANG_CACHE_KEY);
-    if (raw){
-      const parsed = JSON.parse(raw);
-      if (parsed && parsed.ts && (Date.now() - parsed.ts) < LANG_CACHE_TTL && parsed.totals){
-        langStatsTotals = parsed.totals;
-        renderLangStats();
-        return;
-      }
-    }
-  }catch(e){}
-
-  fetch('https://api.github.com/users/qweyns/repos?per_page=100&type=owner')
-    .then(res => { if (!res.ok) throw new Error('repos fetch failed'); return res.json(); })
-    .then(repos => {
-      const realRepos = (Array.isArray(repos) ? repos : []).filter(r => !r.fork);
-      // capped so a profile with a lot of repos can't blow through the
-      // unauthenticated rate limit in one page load
-      const capped = realRepos.slice(0, 30);
-      return Promise.all(capped.map(r =>
-        fetch(r.languages_url).then(res => res.ok ? res.json() : {}).catch(() => ({}))
-      ));
-    })
-    .then(results => {
-      const totals = {};
-      results.forEach(langs => {
-        Object.entries(langs || {}).forEach(([lang, bytes]) => {
-          totals[lang] = (totals[lang] || 0) + bytes;
-        });
-      });
-      if (!Object.keys(totals).length) throw new Error('no language data');
-      langStatsTotals = totals;
-      try{ localStorage.setItem(LANG_CACHE_KEY, JSON.stringify({ ts: Date.now(), totals })); }catch(e){}
-      renderLangStats();
-    })
-    .catch(() => { langFetchFailed = true; renderLangStats(); });
 })();
 
 /* ============================================================
@@ -2678,6 +2441,23 @@ gate.addEventListener('keydown', (e) => {
     enterSite();
   }
 });
+
+/* Localized pointer highlights on glass panels; never capture input. */
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-transparency: reduce)').matches){
+  document.querySelectorAll('.term,.ad-panel,.gh-widget,.game-box,.shortcuts-box').forEach(panel => {
+    const light = document.createElement('span');
+    light.className = 'glass-light';
+    light.setAttribute('aria-hidden','true');
+    panel.prepend(light);
+    panel.addEventListener('pointermove', e => {
+      const rect = panel.getBoundingClientRect();
+      light.style.setProperty('--gx', `${e.clientX - rect.left}px`);
+      light.style.setProperty('--gy', `${e.clientY - rect.top}px`);
+    }, { passive:true });
+  });
+}
 </script>
 </body>
 </html>
