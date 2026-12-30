@@ -1068,6 +1068,26 @@
     .gh-widget,.ad-col{margin-top:0}
     body{padding-top:76px}
   }
+  /* Keep the whole cluster near the top, independent of viewport height. */
+  body{align-items:flex-start;padding-top:clamp(56px,6vh,80px)}
+  .stage{margin:0 auto;align-items:start;gap:18px;max-width:1000px;
+    grid-template-columns:minmax(0,200px) minmax(0,1fr) minmax(0,200px)}
+  .main-col{gap:10px;min-width:0}
+  .gh-widget,.ad-col{margin-top:0}
+  .term-body{padding:22px 24px 18px}
+  .head{margin-bottom:16px}
+  .about{margin:14px 0 16px}
+  .player{margin-bottom:12px}
+  .socials{gap:10px}
+  .social-btn{width:42px;height:42px}
+  .foot{margin-top:2px}
+  @media (max-width:899px){
+    body{padding-top:64px}
+    .stage{gap:12px;max-width:580px}
+  }
+  @media (max-width:480px){
+    .term-body{padding:18px 14px 16px}
+  }
 </style>
 </head>
 
